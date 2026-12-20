@@ -1,93 +1,130 @@
-# # Healthcare Analytics Dashboard | SQL Server + Power BI
+# Healthcare Data Analytics | SQL Server & Power BI
 
-An end-to-end data analytics project that cleans raw hospital data in **SQL Server**, models it as a **star schema**, and presents insights in a two-page **Power BI** dashboard.
+## Project Overview
+This project analyzes healthcare data to uncover insights
+into hospital operations, patient admissions, medical
+billing, insurance providers, and patient demographics.
+The goal is to transform healthcare data into meaningful
+business insights through SQL Server and interactive
+Power BI dashboards.
 
-## Dashboard Preview
+## Tools & Technologies
+- SQL Server: Data cleaning and transformation
+- SQL: Data analysis and data modeling
+- Power BI: Dashboard development and visualization
+- DAX: KPI and measure calculations
 
-**Page 1: Executive Overview**
-![Executive Overview](images/executive-overview.png)
+## Business Problem
+Healthcare organizations need better visibility into:
+- Patient admission trends
+- Hospital revenue performance
+- Medical condition billing
+- Insurance provider revenue
+- Patient demographics
+- Hospital length of stay
+- High-cost emergency cases
+This project provides an analytical dashboard to help
+stakeholders monitor these metrics.
 
-**Page 2: Financial & Operational**
-![Financial and Operational](images/financial-operational.png)
+## Dataset
+The project analyzes approximately 56,000 healthcare
+records, covering information such as:
+- Patient demographics
+- Medical conditions
+- Admission and discharge dates
+- Hospital information
+- Billing amounts
+- Insurance providers
+- Admission types
+- Test results
 
-## Business Objective
+## Data Cleaning & Transformation
+SQL Server was used to prepare the data.
+Key transformations included:
+1. Cleaning patient names using TRIM()
+2. Creating age groups using CASE statements
+3. Calculating Length of Stay using DATEDIFF()
+4. Handling negative billing amounts
+5. Filtering invalid admission and discharge dates
+6. Creating patient and hospital dimension tables
+7. Creating a medical encounters fact table
 
-Give hospital leadership a single view of patient volume, revenue, cost drivers and length of stay, so they can answer:
+## Dashboard 1: Executive Overview
+![Executive Overview](screenshots/Healthcare_Executive_Overview.png)
 
-- How much revenue do we generate, and from which medical conditions and insurers?
-- How are patient admissions trending over time?
-- Which admission types and patient groups drive cost and longer stays?
-- How are test results distributed across conditions?
-
-Full requirements are in the [Business Requirements Document](docs/Healthcare_Report_BRD.docx).
-
-## Key Metrics (KPIs)
-
+### Key Performance Indicators
 | KPI | Value |
-|---|---|
-| Total Patients | 56K |
+|-----|-------|
+| Total Patients/Encounters | 56K |
 | Total Revenue | $1,417.5M |
-| High Cost Emergency Cases | 7K |
-| Average Bill | $25.5K |
-| Average Length of Stay | 16 days |
+| High-Cost Emergency Cases | 7K |
+| Average Billing | $25.5K |
+| Average Length of Stay | 16 Days |
 
-## Tools Used
+### Dashboard Features
+- Billing by Medical Condition
+- Patient Admissions Trend
+- Gender Distribution
+- Patient Age Group Analysis
+- Interactive Hospital Filters
+- Year and Admission Type Slicers
 
-- **SQL Server (T-SQL)**: data cleaning, views, dimensional modeling
-- **Power BI Desktop**: data model, DAX measures, interactive visuals
-- **Microsoft Word**: Business Requirements Document
+## Dashboard 2: Financial & Operational Analysis
+![Financial Dashboard](screenshots/Healthcare_Financial_Operational.png)
 
-## Project Workflow
-
-1. **Cleaning layer**: `Healthcare_Cleaned` view trims names, builds age groups, calculates Length of Stay, caps negative billing at 0 and removes rows where discharge is before admission.
-2. **Data modeling layer**: star schema with `Dim_Patient`, `Dim_Hospital` and `Fact_Medical_Encounters`.
-3. **Reporting query**: adds a `Cost_Category` (Low / Medium / High) for Power BI.
-4. **Visualization**: Power BI report with slicers for Year, Admission Type, Gender and Hospital.
-
-## Dashboard Pages
-
-**Executive Overview**: Billing by Medical Condition, Patient Admissions Trend, Gender Split, Age Groups.
-
-**Financial & Operational**: Revenue by Insurance Provider, Length of Stay by Admission Type, Test Results by Medical Condition.
+### Dashboard Features
+- Revenue by Insurance Provider
+- Length of Stay by Admission Type
+- Test Results by Medical Condition
+- Interactive Year, Gender, and Hospital Filters
 
 ## Key Insights
+### 1. Healthcare Revenue
+Total reported billing revenue is approximately
+$1.42 billion.
+### 2. Insurance Provider Analysis
+UnitedHealthcare contributes approximately $294M,
+the highest billing revenue among the displayed
+insurance providers.
+### 3. Hospital Operations
+The average patient length of stay is approximately
+16 days.
+### 4. Patient Demographics
+The 56+ age group has the highest patient volume.
+### 5. Medical Condition Billing
+Billing is distributed relatively evenly across
+the six displayed medical conditions.
 
-- Billing is spread almost evenly across the six conditions (about $0.24bn each).
-- UnitedHealthcare is the top insurer by revenue (about $294M); the five insurers sit within about 5% of each other.
-- Emergency and Elective admissions average 16 days; Urgent averages 15.
-- The 56+ age group has the most patients (about 24.5K).
-- Test results split almost equally into Normal, Abnormal and Inconclusive for every condition.
+## Business Recommendations
+- Monitor high-cost emergency admissions.
+- Analyze factors contributing to longer hospital stays.
+- Track insurance provider revenue performance.
+- Support capacity planning using admissions trends.
+- Use demographic insights for resource allocation.
+
+## Project Workflow
+1. Understand healthcare business requirements
+2. Collect and inspect healthcare data
+3. Clean and transform data using SQL Server
+4. Prepare the analytical data model
+5. Connect data to Power BI
+6. Create KPIs and visualizations
+7. Develop interactive dashboards
+8. Extract and communicate business insights
 
 ## Repository Structure
+- data/: Dataset, if approved for public sharing
+- sql/: SQL cleaning and transformation queries
+- powerbi/: Power BI report file
+- screenshots/: Dashboard screenshots
+- documentation/: Business requirements document
 
-```
-healthcare-analytics-powerbi-dashboard/
-├── README.md
-├── data/
-│   └── healthcare_dataset.csv
-├── sql/
-│   └── healthcare_data_modeling.sql
-├── powerbi/
-│   └── Healthcare_Analysis.pbix
-├── docs/
-│   └── Healthcare_Report_BRD.docx
-└── images/
-    ├── executive-overview.png
-    └── financial-operational.png
-```
-
-## How to Run
-
-1. Load `data/healthcare_dataset.csv` into SQL Server as a table named `healthcare_dataset`.
-2. Run `sql/healthcare_data_modeling.sql` to create the cleaned view, dimension tables and fact table.
-3. Open `powerbi/Healthcare_Analysis.pbix` in Power BI Desktop.
-4. Update the data source (Home > Transform data > Data source settings) to point to your SQL Server instance, then click **Refresh**.
-
-## Data Source
-
-The dataset is a publicly available, synthetic healthcare dataset. It contains no real patient information.
+## Conclusion
+This project demonstrates practical skills in SQL,
+Power BI, data cleaning, data modeling, dashboard
+development, and business analytics.
+It helps transform healthcare records into actionable
+information for financial and operational monitoring.
 
 ## Author
-
-**Your Name**
 Jayesh Ganwani
