@@ -50,7 +50,7 @@ Key transformations included:
 7. Creating a medical encounters fact table
 
 ## Dashboard 1: Executive Overview
-![Executive Overview](Healthcare_Executive_Overview.png)
+![Executive Overview](Healthcare Executive Overview.png)
 
 ### Key Performance Indicators
 | KPI | Value |
@@ -70,7 +70,7 @@ Key transformations included:
 - Year and Admission Type Slicers
 
 ## Dashboard 2: Financial & Operational Analysis
-![Financial Dashboard](Healthcare_Financial_Operational.png)
+![Financial Dashboard](Healthcare Financial & Operational.png)
 
 ### Dashboard Features
 - Revenue by Insurance Provider
